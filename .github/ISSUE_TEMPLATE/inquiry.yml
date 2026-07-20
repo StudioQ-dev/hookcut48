@@ -16,7 +16,7 @@ body:
         브랜드 / 담당자:
         상품 링크:
         활용 채널:
-        핵심 소구점:
+        현재 가장 바꾸고 싶은 지점:
     validations:
       required: true
   - type: checkboxes

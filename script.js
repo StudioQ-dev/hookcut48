@@ -10,7 +10,7 @@ form.addEventListener('submit', async (event) => {
     `브랜드 / 담당자: ${data.get('name')}`,
     `상품 링크: ${data.get('product')}`,
     `활용 채널: ${data.get('channel')}`,
-    `핵심 소구점: ${data.get('point')}`,
+    `현재 가장 바꾸고 싶은 지점: ${data.get('point')}`,
   ].join('\n');
 
   try {

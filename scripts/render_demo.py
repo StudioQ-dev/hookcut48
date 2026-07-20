@@ -114,14 +114,14 @@ def frame_at(t: float) -> Image.Image:
     # Scene 1: pain/hook
     a1 = fade(t, 0.0, 2.55)
     if a1:
-        alpha_text(base, (540, 690), "광고비는 타는데", font(72), (246, 242, 231), a1)
-        alpha_text(base, (540, 815), "첫 2초가 약하다면?", font(89), (246, 185, 46), a1)
-        alpha_text(base, (540, 1010), "스크롤을 멈출 이유부터 다시 만듭니다", font(34, False), (191, 188, 177), a1)
+        alpha_text(base, (540, 690), "제품은 좋은데", font(72), (246, 242, 231), a1)
+        alpha_text(base, (540, 815), "판매소재가 낡았다면?", font(82), (246, 185, 46), a1)
+        alpha_text(base, (540, 1010), "한 SKU의 첫 화면부터 다시 설계합니다", font(34, False), (191, 188, 177), a1)
         d = ImageDraw.Draw(base)
         p = ease(min(1, t/1.7))
         d.rounded_rectangle((170, 1120, 170+int(740*p), 1134), radius=7, fill=(232, 176, 44, int(255*a1)))
 
-    # Scene 2: product link -> creative
+    # Scene 2: product materials -> refreshed assets
     a2 = fade(t, 2.2, 6.35)
     if a2:
         z = 0.86 + 0.08 * ease((t-2.2)/2.3)
@@ -130,37 +130,37 @@ def frame_at(t: float) -> Image.Image:
         citrus(prod, 842, 1325, 88, int(235*a2))
         prod = prod.filter(ImageFilter.GaussianBlur(0.15))
         base.alpha_composite(prod)
-        alpha_text(base, (540, 250), "상품 링크 하나면 충분합니다", font(58), (247, 243, 230), a2)
-        alpha_text(base, (540, 345), "소구점 · 훅 · 장면 · 카피까지", font(34, False), (220, 177, 57), a2)
-        alpha_text(base, (540, 1640), "촬영 없이 시작하는 세로형 광고소재", font(34, False), (220, 217, 205), a2)
+        alpha_text(base, (540, 250), "상품 링크와 원본 사진 5장", font(58), (247, 243, 230), a2)
+        alpha_text(base, (540, 345), "촬영 · 출장 · 계정 로그인 없이", font(34, False), (220, 177, 57), a2)
+        alpha_text(base, (540, 1640), "판매에 필요한 소재를 한 번에 리프레시", font(34, False), (220, 217, 205), a2)
 
-    # Scene 3: three-deliverable pack
+    # Scene 3: full-SKU refresh pack
     a3 = fade(t, 6.0, 9.65)
     if a3:
-        alpha_text(base, (540, 260), "한 제품, 세 가지 판매 각도", font(66), (247, 243, 231), a3)
+        alpha_text(base, (540, 260), "한 SKU, 판매소재 전체 교체", font(62), (247, 243, 231), a3)
         layer = Image.new("RGBA", (W, H), (0,0,0,0))
         cards = [
-            ((90, 475, 990, 720), "HOOK", "멈추게 하는 첫 2초", "01"),
-            ((90, 760, 990, 1005), "PROOF", "믿게 만드는 제품 근거", "02"),
-            ((90, 1045, 990, 1290), "ACTION", "클릭을 부르는 마감", "03"),
+            ((90, 475, 990, 720), "IMAGE", "연출컷 3장 · 썸네일 5종", "01"),
+            ((90, 760, 990, 1005), "PAGE", "모바일 상세페이지 1본", "02"),
+            ((90, 1045, 990, 1290), "VIDEO", "15초 숏폼 · 카피 3안", "03"),
         ]
         for i, (box, k, title, num) in enumerate(cards):
             local = max(0, min(1, (t - 6.15 - i*0.18)/0.45)) * a3
             card(layer, box, k, title, num, local)
         base.alpha_composite(layer)
-        alpha_text(base, (540, 1495), "릴스 · 쇼츠 · 메타 광고용 9:16 MP4", font(32, False), (198, 194, 181), a3)
+        alpha_text(base, (540, 1495), "1페이지 진단 · 수정 1회까지 포함", font(32, False), (198, 194, 181), a3)
 
     # Scene 4: offer + brand
     a4 = fade(t, 9.35, 12.0, edge=0.35)
     if a4:
-        alpha_text(base, (540, 470), "48시간 안에", font(72), (244, 240, 228), a4)
-        alpha_text(base, (540, 605), "광고소재 3종", font(112), (247, 186, 44), a4)
-        alpha_text(base, (540, 770), "기획 · 카피 · 영상 · 썸네일까지", font(38, False), (210, 207, 194), a4)
+        alpha_text(base, (540, 450), "72시간 안에", font(72), (244, 240, 228), a4)
+        alpha_text(base, (540, 590), "한 SKU 리프레시", font(92), (247, 186, 44), a4)
+        alpha_text(base, (540, 755), "48시간 방향안 · 72시간 최종 납품", font(34, False), (210, 207, 194), a4)
         d = ImageDraw.Draw(base)
         d.rounded_rectangle((205, 900, 875, 1055), radius=78, fill=(244, 239, 224, int(255*a4)))
-        d.text((540, 977), "런칭가  290,000원", font=font(49), fill=(23, 24, 25, int(255*a4)), anchor="mm")
+        d.text((540, 977), "런칭가  390,000원", font=font(49), fill=(23, 24, 25, int(255*a4)), anchor="mm")
         alpha_text(base, (540, 1290), "HOOKCUT 48", font(72), (248, 244, 231), a4)
-        alpha_text(base, (540, 1375), "훅은 빠르게, 기준은 선명하게", font(31, False), (199, 195, 181), a4)
+        alpha_text(base, (540, 1375), "첫 화면은 빠르게, 판매 구조는 선명하게", font(29, False), (199, 195, 181), a4)
         alpha_text(base, (540, 1650), "데모 포트폴리오 · 가상 브랜드 MORU", font(25, False), (132, 130, 122), a4)
     return base.convert("RGB")
 
